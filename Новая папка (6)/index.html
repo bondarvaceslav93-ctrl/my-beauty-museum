@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Beauty Museum Mobile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: fixed;
+            background: #f5ebe0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* ФОН — bg.jpg */
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('bg.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            filter: blur(10px) brightness(0.7);
+            transform: scale(1.02);
+            z-index: 0;
+        }
+
+        /* Приветственный экран */
+        #welcome {
+            position: fixed;
+            inset: 0;
+            background: rgba(245, 235, 224, 0.92);
+            backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 200;
+            padding: 2rem;
+            transition: opacity 0.7s ease;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #603808;
+            margin-bottom: 1rem;
+        }
+
+        /* ДЛИННЫЙ КРАСИВЫЙ ТЕКСТ ПРИВЕТСТВИЯ */
+        .welcome-text {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            color: #7a4a2e;
+            max-width: 300px;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .welcome-highlight {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #b1623a;
+            margin-top: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            background: #af6e4d;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: 0.1s linear;
+        }
+
+            .btn:active {
+                transform: scale(0.96);
+            }
+
+        /* ГАЛЕРЕЯ */
+        #gallery {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            padding: 15px;
+        }
+
+            .slide.active {
+                opacity: 1;
+            }
+
+        /* УМЕНЬШЕННЫЕ ФОТО И ВИДЕО */
+        .media-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .frame {
+            background: white;
+            padding: 6px;
+            border-radius: 12px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+        }
+
+            .frame img, .frame video {
+                width: 100%;
+                display: block;
+                border-radius: 8px;
+                max-height: 28vh;
+                object-fit: cover;
+            }
+
+        .text-box {
+            margin-top: 18px;
+            background: rgba(255, 248, 240, 0.96);
+            padding: 14px 18px;
+            border-radius: 30px;
+            width: 88%;
+            max-width: 300px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+            .text-box p {
+                font-family: 'Playfair Display', serif;
+                font-size: 0.9rem;
+                color: #603808;
+                font-weight: 500;
+                line-height: 1.4;
+            }
+
+        .nav {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 30;
+        }
+
+        @media (max-width: 500px) {
+            .media-stack {
+                max-width: 260px;
+            }
+
+            .text-box p {
+                font-size: 0.8rem;
+            }
+
+            .btn {
+                padding: 10px 22px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-layer"></div>
+
+    <div id="welcome">
+        <h1>🎨 Музей Красоты</h1>
+        <div class="welcome-text">
+            ✨ Приготовьтесь увидеть лучшее, что вы когда-либо видели в своей жизни. ✨<br>
+            Не забудьте надеть очки — потому что такая красота может ослепить! 😎
+        </div>
+        <div class="welcome-highlight">
+            🍂 Это будет незабываемое путешествие в мир совершенства 🍁
+        </div>
+        <button class="btn" id="enterBtn">🍂 Войти в зал 🍂</button>
+        <div style="font-size: 11px; margin-top: 25px; opacity:0.7;">коснитесь экрана для звука</div>
+    </div>
+
+    <div id="gallery">
+        <div id="slidesContainer"></div>
+        <div class="nav">
+            <button class="btn" id="prevBtn">← Назад</button>
+            <button class="btn" id="nextBtn">Далее →</button>
+        </div>
+    </div>
+
+    <script>
+        // === ВАШИ ФАЙЛЫ: 1.jpg ... 9.jpg и 1.mp4 ... 9.mp4 ===
+        const TOTAL_SLIDES = 9;
+
+        // ДЛИННЫЕ, КРАСИВЫЕ ФРАЗЫ
+        const DESCRIPTIONS = [
+            "🍂 Сейчас вы можете наблюдать самого красивого человека на планете. Её улыбка согревает, как тёплый осенний кофе, а глаза сияют ярче золотых листьев. Это не просто девушка — это вдохновение, ставшее реальностью.",
+            "🏆 Эта девушка — победительница Мисс Вселенная 2025. Её грация, ум и доброта покорили жюри. Она — воплощение совершенства, и каждый её взгляд заставляет мир замирать в восхищении.",
+            "🍁 Идеал, запечатлённый навечно. В каждом её движении — музыка, в каждом взгляде — бесконечная нежность. Такая красота бывает раз в столетие, и нам выпала честь видеть её.",
+            "✨ Эстетика и грация в каждом жесте. Она словно сошла с полотен великих художников, но живёт здесь и сейчас, даря нам тепло и вдохновение. Невозможно отвести взгляд.",
+            "🍂 Осенний вайб и невероятная теплота — её природный дар. Рядом с ней забываешь о всех невзгодах, хочется просто смотреть и улыбаться. Она — как глоток свежего воздуха.",
+            "🍁 Шедевр природного искусства. Её образ — это симфония красок, гармония линий и бездна обаяния. Природа создала её в единственном экземпляре, чтобы показать, что такое настоящая красота.",
+            "🍂 Магия момента, которую нельзя забыть. Её фотографии — как стихи, написанные светом и тенью. Самая красивая девушка нашей эпохи заслуживает бесконечных комплиментов.",
+            "🍁 Совершенство в каждой линии. Её смех звучит как любимая мелодия, а присутствие наполняет зал уютом и радостью. Королева осеннего бала — вот кто она.",
+            "🍂 Финальный аккорд великой красоты. Вы только посмотрите на это сияние! Такое великолепие не описать словами — это нужно видеть своими глазами. Идеальная точка в этой галерее."
+        ];
+
+        const container = document.getElementById('slidesContainer');
+
+        // СОЗДАЁМ СЛАЙДЫ С ВАШИМИ ФАЙЛАМИ
+        for (let i = 1; i <= TOTAL_SLIDES; i++) {
+            const slideDiv = document.createElement('div');
+            slideDiv.className = `slide ${i === 1 ? 'active' : ''}`;
+            slideDiv.innerHTML = `
+                <div class="media-stack">
+                    <div class="frame">
+                        <img src="${i}.jpg" alt="Фото ${i}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ecd9c6\'/%3E%3Ctext x=\'50\' y=\'55\' font-size=\'12\' text-anchor=\'middle\' fill=\'%238b5a3a\'%3E📷%3C/text%3E%3C/svg%3E'">
+                    </div>
+                    <div class="frame">
+                        <video playsinline preload="auto" loop muted>
+                            <source src="${i}.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="text-box"><p>${DESCRIPTIONS[i - 1]}</p></div>
+            `;
+            container.appendChild(slideDiv);
+        }
+
+        const slides = document.querySelectorAll('.slide');
+        const allVideos = document.querySelectorAll('video');
+
+        function pauseAllVideos() {
+            allVideos.forEach(v => v.pause());
+        }
+
+        function playCurrentVideo() {
+            if (!slides[currentIndex]) return;
+            const videoEl = slides[currentIndex].querySelector('video');
+            if (!videoEl) return;
+            pauseAllVideos();
+            if (audioUnlocked) {
+                videoEl.muted = false;
+                videoEl.play().catch(e => console.log("play error", e));
+            } else {
+                videoEl.muted = true;
+                videoEl.play().catch(e => console.log("auto muted", e));
+            }
+        }
+
+        let currentIndex = 0;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            audioUnlocked = true;
+            allVideos.forEach(vid => {
+                vid.muted = false;
+                if (vid.paused) vid.play().catch(() => { });
+            });
+            const activeVideo = slides[currentIndex]?.querySelector('video');
+            if (activeVideo) {
+                activeVideo.muted = false;
+                activeVideo.play().catch(() => { });
+            }
+            document.removeEventListener('click', unlockAudio);
+            document.removeEventListener('touchstart', unlockAudio);
+        }
+
+        document.addEventListener('click', unlockAudio);
+        document.addEventListener('touchstart', unlockAudio);
+
+        function showSlide(index) {
+            slides.forEach((s, i) => {
+                s.classList.toggle('active', i === index);
+            });
+            playCurrentVideo();
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % TOTAL_SLIDES;
+            showSlide(currentIndex);
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + TOTAL_SLIDES) % TOTAL_SLIDES;
+            showSlide(currentIndex);
+        }
+
+        function startGallery() {
+            const welcome = document.getElementById('welcome');
+            welcome.style.opacity = '0';
+            setTimeout(() => {
+                welcome.style.display = 'none';
+                document.getElementById('gallery').style.display = 'block';
+                playCurrentVideo();
+            }, 600);
+        }
+
+        document.getElementById('enterBtn').addEventListener('click', () => {
+            unlockAudio();
+            startGallery();
+        });
+        document.getElementById('nextBtn').addEventListener('click', nextSlide);
+        document.getElementById('prevBtn').addEventListener('click', prevSlide);
+
+        window.addEventListener('load', () => {
+            allVideos.forEach(v => {
+                v.muted = true;
+                v.play().catch(() => { });
+            });
+        });
+    </script>
+</body>
+</html>
